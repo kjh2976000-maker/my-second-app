@@ -3,9 +3,8 @@
   "version": "1.0.0",
   "description": "바른몸 정형외과 공식 홈페이지",
   "scripts": {
-    "start": "npx serve . --port 3000 --no-clipboard",
-    "serve": "npx serve . --port 3000",
-    "dev": "npx live-server --port=3000 --open=index.html"
+    "start": "serve -l 3000 .",
+    "serve": "serve -l 3000 ."
   },
   "keywords": ["clinic", "orthopedics", "healthcare"],
   "license": "UNLICENSED",

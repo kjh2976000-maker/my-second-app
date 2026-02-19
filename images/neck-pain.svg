@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <!-- 배경 그라디언트 -->
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d2b47;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1a4a6e;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f59e6b;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#f59e6b;stop-opacity:0.4" />
+    </linearGradient>
+  </defs>
+
+  <!-- 배경 -->
+  <rect width="800" height="600" fill="url(#bg)"/>
+
+  <!-- 장식 원 -->
+  <circle cx="650" cy="100" r="200" fill="#f59e6b" opacity="0.06"/>
+  <circle cx="100" cy="500" r="150" fill="#f59e6b" opacity="0.05"/>
+  <circle cx="400" cy="300" r="320" stroke="#f59e6b" stroke-width="1" fill="none" opacity="0.08"/>
+
+  <!-- 가로선 장식 -->
+  <line x1="60" y1="540" x2="740" y2="540" stroke="#f59e6b" stroke-width="1" opacity="0.2"/>
+
+  <!-- 브랜드 십자 마크 -->
+  <rect x="355" y="170" width="90" height="90" rx="18" fill="#f59e6b" opacity="0.18"/>
+  <rect x="370" y="195" width="60" height="12" rx="6" fill="#f59e6b" opacity="0.9"/>
+  <rect x="394" y="171" width="12" height="60" rx="6" fill="#f59e6b" opacity="0.9"/>
+
+  <!-- 한글 라벨 -->
+  <text x="400" y="305" font-family="'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif"
+        font-size="28" font-weight="700" fill="white" text-anchor="middle" opacity="0.95">목 · 어깨 통증</text>
+
+  <!-- 영문 서브 -->
+  <text x="400" y="340" font-family="'Helvetica Neue', Arial, sans-serif"
+        font-size="14" font-weight="400" fill="#f59e6b" text-anchor="middle" opacity="0.85">Neck & Shoulder Pain</text>
+
+  <!-- 설명 -->
+  <text x="400" y="380" font-family="'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif"
+        font-size="13" font-weight="400" fill="white" text-anchor="middle" opacity="0.55">거북목 · 회전근개 치료</text>
+
+  <!-- 하단 병원명 -->
+  <rect x="280" y="488" width="240" height="36" rx="18" fill="#f59e6b" opacity="0.15"/>
+  <text x="400" y="512" font-family="'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif"
+        font-size="14" font-weight="700" fill="white" text-anchor="middle" opacity="0.7">바른몸 정형외과</text>
+</svg>
