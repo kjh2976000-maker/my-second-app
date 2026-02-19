@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>치료 사례 & 후기 | 바른몸 정형외과</title>
+  <meta name="description" content="바른몸 정형외과의 실제 치료 사례와 환자 후기를 확인하세요." />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* Cases Filter */
+    .filter-bar {
+      background: #fff;
+      padding: 24px 0;
+      border-bottom: 1px solid #e4e8f0;
+      position: sticky;
+      top: 72px;
+      z-index: 100;
+    }
+    .filter-inner {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 9px 20px;
+      border-radius: 100px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1.5px solid #e4e8f0;
+      background: #fff;
+      color: #666;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: #0a2240;
+      border-color: #0a2240;
+      color: #fff;
+    }
+
+    /* Cases Main Grid */
+    .cases-main { padding: 64px 0; }
+    .cases-main-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .case-main-card {
+      background: #fff;
+      border: 1px solid #e4e8f0;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.3s;
+      box-shadow: 0 4px 16px rgba(10,34,64,0.06);
+    }
+    .case-main-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(10,34,64,0.12);
+      border-color: #2ec4b6;
+    }
+    .case-header {
+      padding: 24px 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .case-category {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #2ec4b6;
+      background: #edfaf9;
+      border: 1px solid #2ec4b6;
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+    .case-result-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+      background: #10b981;
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+    .case-body { padding: 20px 24px 24px; }
+    .case-profile-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #f0f2f6;
+    }
+    .case-avatar-lg {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: #f0f4f8;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+    .case-profile-row strong { display: block; font-size: 1rem; font-weight: 800; color: #0a2240; }
+    .case-profile-row span { font-size: 0.82rem; color: #888; }
+
+    .case-content { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+    .case-row {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .case-row-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .case-row-label.problem { background: #fef2f2; color: #ef4444; }
+    .case-row-label.solution { background: #fffbeb; color: #f59e0b; }
+    .case-row-label.result { background: #f0fdfb; color: #2ec4b6; }
+    .case-row p { font-size: 0.88rem; color: #444; line-height: 1.6; margin-top: 2px; }
+
+    .case-duration {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: #888;
+      padding-top: 14px;
+      border-top: 1px solid #f0f2f6;
+    }
+
+    /* Featured Case */
+    .featured-case { padding: 64px 0; background: #f4f7fb; }
+    .featured-case-inner {
+      background: linear-gradient(135deg, #0a2240 0%, #0d3060 100%);
+      border-radius: 24px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .featured-case-text .case-category { background: rgba(46,196,182,0.15); border-color: rgba(46,196,182,0.4); color: #64d5cb; display: inline-block; margin-bottom: 20px; }
+    .featured-case-text h2 { font-size: 1.6rem; font-weight: 900; color: #fff; line-height: 1.3; margin-bottom: 20px; }
+    .featured-case-text p { font-size: 0.95rem; color: rgba(255,255,255,0.75); line-height: 1.8; margin-bottom: 24px; }
+    .featured-result {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    .featured-result-item { text-align: center; }
+    .featured-result-num { font-size: 2rem; font-weight: 900; color: #2ec4b6; line-height: 1; }
+    .featured-result-label { font-size: 0.78rem; color: rgba(255,255,255,0.6); margin-top: 4px; }
+    .featured-case-quote {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 28px;
+      color: rgba(255,255,255,0.85);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      position: relative;
+    }
+    .featured-case-quote::before {
+      content: '"';
+      font-size: 4rem;
+      color: #2ec4b6;
+      line-height: 1;
+      position: absolute;
+      top: 10px; left: 20px;
+      opacity: 0.5;
+    }
+    .featured-case-quote p { padding-top: 24px; }
+    .featured-case-quote cite {
+      display: block;
+      margin-top: 16px;
+      font-style: normal;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* Reviews Section */
+    .reviews-full { padding: 80px 0; }
+    .reviews-stats {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 56px;
+      flex-wrap: wrap;
+    }
+    .review-stat-big {
+      text-align: center;
+    }
+    .review-stat-num {
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: #0a2240;
+      line-height: 1;
+    }
+    .review-stat-stars { color: #f59e0b; font-size: 1.4rem; margin: 6px 0; }
+    .review-stat-label { font-size: 0.88rem; color: #888; }
+    .review-stat-divider { width: 1px; height: 80px; background: #e4e8f0; }
+
+    .rating-bars { flex: 1; max-width: 320px; }
+    .rating-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .rating-bar-label { font-size: 0.82rem; color: #888; min-width: 28px; text-align: right; }
+    .rating-bar-track {
+      flex: 1;
+      height: 8px;
+      background: #f0f2f6;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .rating-bar-fill { height: 100%; background: #f59e0b; border-radius: 4px; }
+    .rating-bar-count { font-size: 0.78rem; color: #888; min-width: 28px; }
+
+    .reviews-full-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .review-full-card {
+      background: #fff;
+      border: 1px solid #e4e8f0;
+      border-radius: 20px;
+      padding: 28px;
+      transition: all 0.3s;
+    }
+    .review-full-card:hover {
+      box-shadow: 0 8px 32px rgba(10,34,64,0.1);
+      border-color: #2ec4b6;
+    }
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+    .review-platform {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #888;
+      background: #f0f2f6;
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+
+    /* CTA Banner */
+    .cta-banner { padding: 64px 0; background: #f4f7fb; }
+    .cta-banner-inner {
+      background: #fff;
+      border-radius: 24px;
+      padding: 48px;
+      text-align: center;
+      border: 1px solid #e4e8f0;
+      box-shadow: 0 8px 32px rgba(10,34,64,0.08);
+    }
+    .cta-banner-inner h2 { font-size: 1.6rem; font-weight: 900; color: #0a2240; margin-bottom: 12px; }
+    .cta-banner-inner p { color: #666; font-size: 0.98rem; margin-bottom: 28px; line-height: 1.7; }
+    .cta-banner-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    @media (max-width: 1024px) {
+      .cases-main-grid { grid-template-columns: repeat(2, 1fr); }
+      .reviews-full-grid { grid-template-columns: repeat(2, 1fr); }
+      .featured-case-inner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .cases-main-grid { grid-template-columns: 1fr; }
+      .reviews-full-grid { grid-template-columns: 1fr; }
+      .reviews-stats { flex-direction: column; }
+      .review-stat-divider { width: 60px; height: 1px; }
+      .featured-case-inner { padding: 28px 20px; }
+      .cta-banner-inner { padding: 32px 20px; }
+      .cta-banner-btns { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">✚</span>
+      <span class="logo-text">바른몸 <strong>정형외과</strong></span>
+    </a>
+    <nav class="main-nav" id="main-nav">
+      <ul>
+        <li><a href="index.html">홈</a></li>
+        <li><a href="about.html">병원소개</a></li>
+        <li><a href="programs.html">진료 프로그램</a></li>
+        <li><a href="cases.html" class="active">치료 사례</a></li>
+        <li><a href="contact.html">상담 · 예약</a></li>
+      </ul>
+    </nav>
+    <a href="contact.html" class="btn btn-primary header-cta">진료 예약</a>
+    <button class="hamburger" id="hamburger" aria-label="메뉴 열기">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero-badge">CASES & REVIEWS</div>
+    <h1>치료 사례 & 후기</h1>
+    <p>바른몸에서 일상을 되찾은 환자분들의 이야기입니다.</p>
+  </div>
+</section>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="container">
+    <a href="index.html">홈</a> <span>›</span> 치료 사례
+  </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <div class="container">
+    <div class="filter-inner">
+      <button class="filter-btn active">전체</button>
+      <button class="filter-btn">허리 통증</button>
+      <button class="filter-btn">목 · 어깨</button>
+      <button class="filter-btn">무릎</button>
+      <button class="filter-btn">스포츠 손상</button>
+    </div>
+  </div>
+</div>
+
+<!-- CASES GRID -->
+<section class="cases-main">
+  <div class="container">
+    <div class="cases-main-grid">
+
+      <!-- Case 1 -->
+      <div class="case-main-card">
+        <div class="case-header">
+          <span class="case-category">허리 통증</span>
+          <span class="case-result-badge">✓ 일상 복귀</span>
+        </div>
+        <div class="case-body">
+          <div class="case-profile-row">
+            <div class="case-avatar-lg">👤</div>
+            <div>
+              <strong>40대 직장인</strong>
+              <span>6개월 지속 요통</span>
+            </div>
+          </div>
+          <div class="case-content">
+            <div class="case-row">
+              <span class="case-row-label problem">문제</span>
+              <p>6개월간 지속된 요통, 타 병원 주사치료 반복에도 재발. 업무 집중도 저하 및 수면 장애까지 동반.</p>
+            </div>
+            <div class="case-row">
+              <span class="case-row-label solution">해결</span>
+              <p>정밀 MRI 분석 후 요추 4-5번 디스크 확인. 체외충격파 6회 + 도수치료 12회 + 코어 강화 재활 병행.</p>
+            </div>
+            <div class="case-row">
+              <span class="case-row-label result">결과</span>
+              <p>4주 후 통증 90% 감소, 일상 업무 완전 복귀. 치료 종료 6개월 후 재발 없음.</p>
+            </div>
+          </div>
+          <div class="case-duration">⏱ 치료 기간: 4주</div>
+        </div>
+      </div>
+
+      <!-- Case 2 -->
+      <div class="case-main-card">
+        <div class="case-header">
+          <span class="case-category">무릎 통증</span>
+          <span class="case-result-badge">✓ 수술 회피</span>
+        </div>
+        <div class="case-body">
+          <div class="case-profile-row">
+            <div class="case-avatar-lg">👤</div>
+            <div>
+              <strong>50대 주부</strong>
+              <span>계단 통증 2년</span>
+            </div>
+          </div>
+          <div class="case-content">
+            <div class="case-row">
+              <span class="case-row-label problem">문제</span>
+              <p>2년간 계단 오르내릴 때 극심한 무릎 통증. 타 병원에서 수술 권유 받았으나 거부.</p>
+            </div>
+            <div class="case-row">
+              <span class="case-row-label solution">해결</span>
+              <p>연골 손상 단계 확인 후 체외충격파 + 히알루론산 주사 + 대퇴사두근 강화 운동 처방.</p>
+            </div>
+            <div class="case-row">
+              <span class="case-row-label result">결과</span>
+              <p>6주 만에 통증 80% 감소. 수술 없이 계단 보행 가능. 지속 관리 중.</p>
+            </div>
+          </div>
+          <div class="case-duration">⏱ 치료 기간: 6주</div>
+        </div>
+      </div>
+
+      <!-- Case 3 -->
+      <div class="case-main-card">
+        <div class="case-header">
+          <span class="case-category">목 · 어깨</span>
+          <span class="case-result-badge">✓ 두통 소실</span>
+        </div>
+        <div class="case-body">
+          <div class="case-profile-row">
+            <div class="case-avatar-lg">👤</div>
+            <div>
+              <strong>30대 직장인</strong>
+              <span>만성 거북목 + 두통</span>
+            </div>
+          </div>
+          <div class="case-content">
+            <div class="case-row">
+              <span class="case-row-label problem">문제</span>
+              <p>IT 업종 장기 데스크워크로 인한 경추 4-5번 디스크 압박. 두통, 어깨 결림, 손 저림 동반.</p>
+            </div>
+            <div class="case-row">
+              <span class="case-row-label solution">해결</span>
+              <p>경추 교정 도수치료 8회 + 경추 안정화 운동 + 흉추 가동성 향상 운동 프로그램.</p>
+            </div>
+            <div class="case-row">
+              <span class="case-row-label result">결과</span>
+              <p>3주 후 두통 소실, 어깨 결림 85% 개선. 업무 능력 완전 회복.</p>
+            </div>
+          </div>
+          <div class="case-duration">⏱ 치료 기간: 3주</div>
+        </div>
+      </div>
+
+      <!-- Case 4 -->
+      <div class="case-main-card">
+        <div class="case-header">
+          <span class="case-category">스포츠 손상</span>
+          <span class="case-result-badge">✓ 현장 복귀</span>
+        </div>
+        <div class="case-body">
+          <div class="case-profile-row">
+            <div class="case-avatar-lg">👤</div>
+            <div>
+              <strong>20대 아마추어 축구선수</strong>
+              <span>발목 인대 손상</span>
+            </div>
+          </div>
+          <div class="case-content">
+            <div class="case-row">
+              <span class="case-row-label problem">문제</span>
+              <p>축구 경기 중 발목 외측 인대 2도 손상. 부종, 멍, 보행 불가 상태. 빠른 복귀 필요.</p>
+            </div>
+            <div class="case-row">
+              <span class="case-row-label solution">해결</span>
+              <p>초기 부종 관리 후 체외충격파 + 발목 안정성 재활 + 고유감각 훈련 단계적 진행.</p>
+            </div>
+            <div class="case-row">
+              <span class="case-row-label result">결과</span>
+              <p>5주 후 완전 복귀. 재손상 없이 정규 시즌 참여 중.</p>
+            </div>
+          </div>
+          <div class="case-duration">⏱ 치료 기간: 5주</div>
+        </div>
+      </div>
+
+      <!-- Case 5 -->
+      <div class="case-main-card">
+        <div class="case-header">
+          <span class="case-category">허리 통증</span>
+          <span class="case-result-badge">✓ 만성 탈출</span>
+        </div>
+        <div class="case-body">
+          <div class="case-profile-row">
+            <div class="case-avatar-lg">👤</div>
+            <div>
+              <strong>60대 퇴직자</strong>
+              <span>척추관협착증 3년</span>
+            </div>
+          </div>
+          <div class="case-content">
+            <div class="case-row">
+              <span class="case-row-label problem">문제</span>
+              <p>3년간 척추관협착증으로 걸을 때마다 다리 저림. 100m 이상 보행 불가. 수술 두려움.</p>
+            </div>
+            <div class="case-row">
+              <span class="case-row-label solution">해결</span>
+              <p>신경 감압 물리치료 + 도수치료 + 수중 재활 운동 + 맞춤 보행 훈련 프로그램.</p>
+            </div>
+            <div class="case-row">
+              <span class="case-row-label result">결과</span>
+              <p>8주 후 500m 보행 가능. 수술 없이 일상 보행 회복. 자전거 운동 시작.</p>
+            </div>
+          </div>
+          <div class="case-duration">⏱ 치료 기간: 8주</div>
+        </div>
+      </div>
+
+      <!-- Case 6 -->
+      <div class="case-main-card">
+        <div class="case-header">
+          <span class="case-category">어깨</span>
+          <span class="case-result-badge">✓ 운동 복귀</span>
+        </div>
+        <div class="case-body">
+          <div class="case-profile-row">
+            <div class="case-avatar-lg">👤</div>
+            <div>
+              <strong>40대 테니스 동호인</strong>
+              <span>회전근개 파열</span>
+            </div>
+          </div>
+          <div class="case-content">
+            <div class="case-row">
+              <span class="case-row-label problem">문제</span>
+              <p>테니스 중 어깨 회전근개 부분 파열. 야간 통증, 팔 들어올리기 불가. 수술 권유 받음.</p>
+            </div>
+            <div class="case-row">
+              <span class="case-row-label solution">해결</span>
+              <p>PRP 재생 주사 + 체외충격파 집중 치료 + 회전근개 강화 단계별 재활 운동.</p>
+            </div>
+            <div class="case-row">
+              <span class="case-row-label result">결과</span>
+              <p>10주 후 수술 없이 어깨 기능 완전 회복. 테니스 복귀 완료.</p>
+            </div>
+          </div>
+          <div class="case-duration">⏱ 치료 기간: 10주</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED CASE -->
+<section class="featured-case">
+  <div class="container">
+    <div class="featured-case-inner">
+      <div class="featured-case-text">
+        <span class="case-category">대표 사례</span>
+        <h2>
+          "10년을 아팠는데<br />
+          3개월 만에 통증 없이<br />
+          살고 있습니다."
+        </h2>
+        <p>
+          10년 넘게 허리, 골반, 다리까지 이어지는 통증으로 고생하던
+          50대 환자분의 이야기입니다. 여러 병원을 전전하며 주사, 물리치료를
+          반복했지만 통증은 사라지지 않았습니다.
+        </p>
+        <div class="featured-result">
+          <div class="featured-result-item">
+            <div class="featured-result-num">10+</div>
+            <div class="featured-result-label">년 만성 통증</div>
+          </div>
+          <div class="featured-result-item">
+            <div class="featured-result-num">12주</div>
+            <div class="featured-result-label">치료 기간</div>
+          </div>
+          <div class="featured-result-item">
+            <div class="featured-result-num">95%</div>
+            <div class="featured-result-label">통증 감소</div>
+          </div>
+        </div>
+        <a href="contact.html" class="btn btn-primary">나도 상담받기 →</a>
+      </div>
+      <div class="featured-case-quote">
+        <p>
+          "처음에는 반신반의했습니다. 10년 넘게 아파왔으니까요.
+          그런데 바른몸에서는 달랐습니다. 처음부터 왜 아픈지를 설명해주셨고,
+          단계별로 치료 계획을 세워주셨어요.
+          <br /><br />
+          도수치료를 받으면서 골반이 얼마나 틀어져 있었는지 느꼈고,
+          재활 운동을 통해 코어가 약해서 허리에 부담이 갔다는 걸 알았습니다.
+          <br /><br />
+          지금은 통증 없이 아침마다 산책을 합니다.
+          이게 얼마나 당연한 일이었는지, 10년 만에 알았습니다."
+        </p>
+        <cite>— 50대 여성, 만성 요통 · 골반 통증 치료 후기</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FULL REVIEWS -->
+<section class="reviews-full">
+  <div class="container">
+    <div class="section-label center">실제 환자 후기</div>
+    <h2 class="section-title center">환자분들이 직접 남긴 이야기</h2>
+
+    <div class="reviews-stats">
+      <div class="review-stat-big">
+        <div class="review-stat-num">4.9</div>
+        <div class="review-stat-stars">★★★★★</div>
+        <div class="review-stat-label">종합 평점 (네이버)</div>
+      </div>
+      <div class="review-stat-divider"></div>
+      <div class="rating-bars">
+        <div class="rating-bar-row">
+          <span class="rating-bar-label">5★</span>
+          <div class="rating-bar-track"><div class="rating-bar-fill" style="width:92%"></div></div>
+          <span class="rating-bar-count">92%</span>
+        </div>
+        <div class="rating-bar-row">
+          <span class="rating-bar-label">4★</span>
+          <div class="rating-bar-track"><div class="rating-bar-fill" style="width:6%"></div></div>
+          <span class="rating-bar-count">6%</span>
+        </div>
+        <div class="rating-bar-row">
+          <span class="rating-bar-label">3★</span>
+          <div class="rating-bar-track"><div class="rating-bar-fill" style="width:2%"></div></div>
+          <span class="rating-bar-count">2%</span>
+        </div>
+        <div class="rating-bar-row">
+          <span class="rating-bar-label">2★</span>
+          <div class="rating-bar-track"><div class="rating-bar-fill" style="width:0%"></div></div>
+          <span class="rating-bar-count">0%</span>
+        </div>
+        <div class="rating-bar-row">
+          <span class="rating-bar-label">1★</span>
+          <div class="rating-bar-track"><div class="rating-bar-fill" style="width:0%"></div></div>
+          <span class="rating-bar-count">0%</span>
+        </div>
+      </div>
+      <div class="review-stat-divider"></div>
+      <div class="review-stat-big">
+        <div class="review-stat-num">5,000+</div>
+        <div class="review-stat-label" style="margin-top:8px">누적 치료 환자</div>
+      </div>
+    </div>
+
+    <div class="reviews-full-grid">
+      <div class="review-full-card">
+        <div class="review-top">
+          <div class="review-stars" style="color:#f59e0b">★★★★★</div>
+          <span class="review-platform">네이버</span>
+        </div>
+        <p class="review-text">"통증이 재발하지 않게 꼼꼼히 봐주셨습니다. 다른 병원에서는 그냥 주사만 놔줬는데, 여기서는 원인을 찾아서 치료해주셨어요. 3년 넘게 고생했던 허리가 정말 좋아졌습니다."</p>
+        <div class="review-author">
+          <span class="review-avatar">😊</span>
+          <div>
+            <strong>이*진</strong>
+            <span>허리 디스크 치료 후기</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-full-card" style="border-color:#2ec4b6; box-shadow:0 8px 32px rgba(46,196,182,0.15)">
+        <div class="review-top">
+          <div class="review-stars" style="color:#f59e0b">★★★★★</div>
+          <span class="review-platform">네이버</span>
+        </div>
+        <p class="review-text">"수술 안 하고 좋아졌습니다. 원장님이 처음부터 '비수술로 가능하다'고 하셨는데 반신반의했는데, 정말 좋아졌어요. 도수치료와 운동치료 병행하면서 무릎이 거짓말처럼 나았습니다. 너무 감사합니다."</p>
+        <div class="review-author">
+          <span class="review-avatar">😊</span>
+          <div>
+            <strong>박*호</strong>
+            <span>무릎 연골 치료 후기</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-full-card">
+        <div class="review-top">
+          <div class="review-stars" style="color:#f59e0b">★★★★★</div>
+          <span class="review-platform">카카오맵</span>
+        </div>
+        <p class="review-text">"원장님이 충분히 설명해주시고, 강요 없이 제 상황에 맞는 치료를 제안해주셨어요. 비용 부담도 먼저 말씀해주시고, 필요한 치료만 하셔서 신뢰가 갔습니다. 다른 병원과 확실히 달랐습니다."</p>
+        <div class="review-author">
+          <span class="review-avatar">😊</span>
+          <div>
+            <strong>김*아</strong>
+            <span>어깨 회전근개 치료 후기</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-full-card">
+        <div class="review-top">
+          <div class="review-stars" style="color:#f59e0b">★★★★★</div>
+          <span class="review-platform">네이버</span>
+        </div>
+        <p class="review-text">"10년 넘게 골반이 아팠는데 이곳에서 제대로 된 진단을 받았습니다. 골반 비틀림이 원인이었는데, 도수치료 받고 운동 배운 후에 일상이 달라졌어요. 정말 감사합니다."</p>
+        <div class="review-author">
+          <span class="review-avatar">😊</span>
+          <div>
+            <strong>최*영</strong>
+            <span>골반 통증 치료 후기</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-full-card">
+        <div class="review-top">
+          <div class="review-stars" style="color:#f59e0b">★★★★★</div>
+          <span class="review-platform">카카오맵</span>
+        </div>
+        <p class="review-text">"재활치료사 선생님이 정말 꼼꼼하게 봐주십니다. 단순히 운동만 시키는 게 아니라 제 몸 상태를 보면서 매 회마다 조정해주세요. 운동도 배우고 통증도 낫고, 일석이조입니다."</p>
+        <div class="review-author">
+          <span class="review-avatar">😊</span>
+          <div>
+            <strong>정*수</strong>
+            <span>재활운동치료 후기</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-full-card">
+        <div class="review-top">
+          <div class="review-stars" style="color:#f59e0b">★★★★★</div>
+          <span class="review-platform">네이버</span>
+        </div>
+        <p class="review-text">"목 통증이 심해서 팔까지 저렸는데, 여기 와서 체계적으로 치료받고 완전히 나았습니다. 무엇보다 과잉진료 없이 필요한 것만 해주셔서 믿음이 갔습니다. 강력 추천합니다."</p>
+        <div class="review-author">
+          <span class="review-avatar">😊</span>
+          <div>
+            <strong>오*준</strong>
+            <span>경추 디스크 치료 후기</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="container">
+    <div class="cta-banner-inner">
+      <h2>나도 이분들처럼 회복할 수 있을까요?</h2>
+      <p>먼저 상담받아 보세요. 치료 상담은 비용이 들지 않습니다.<br />지금 통증 상황을 말씀해주시면 최적의 치료 방법을 안내해드립니다.</p>
+      <div class="cta-banner-btns">
+        <a href="contact.html" class="btn btn-primary btn-lg">진료 예약하기</a>
+        <a href="tel:031-000-0000" class="btn btn-outline btn-lg">전화 상담</a>
+        <a href="https://pf.kakao.com" target="_blank" rel="noopener" class="btn btn-kakao btn-lg">카카오톡 상담</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo logo-white">
+          <span class="logo-icon">✚</span>
+          <span class="logo-text">바른몸 <strong>정형외과</strong></span>
+        </a>
+        <p class="footer-tagline">통증을 바로잡고, 몸을 바로 세우는 병원</p>
+      </div>
+      <div class="footer-info">
+        <div class="footer-hours">
+          <h4>진료시간</h4>
+          <ul>
+            <li><span>평일</span> 09:00 – 18:00</li>
+            <li><span>토요일</span> 09:00 – 13:00</li>
+            <li><span>점심시간</span> 13:00 – 14:00</li>
+            <li><span>일/공휴일</span> 휴진</li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>연락처</h4>
+          <p><a href="tel:031-000-0000">📞 031-000-0000</a></p>
+          <p>📍 경기도 ○○시 ○○구 ○○로 000</p>
+        </div>
+      </div>
+      <div class="footer-nav">
+        <h4>바로가기</h4>
+        <ul>
+          <li><a href="about.html">병원소개</a></li>
+          <li><a href="programs.html">진료 프로그램</a></li>
+          <li><a href="cases.html">치료 사례</a></li>
+          <li><a href="contact.html">상담 · 예약</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 바른몸 정형외과. All rights reserved.</p>
+      <p class="footer-legal">사업자등록번호: 000-00-00000 | 대표: ○○○</p>
+    </div>
+  </div>
+</footer>
+
+<div class="floating-cta">
+  <a href="tel:031-000-0000" class="float-btn float-phone" title="전화 예약">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+  </a>
+  <a href="https://pf.kakao.com" target="_blank" rel="noopener" class="float-btn float-kakao" title="카카오 상담">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.71 2 11.28c0 2.88 1.68 5.42 4.23 6.97l-1.08 4.02 4.67-2.31c.71.1 1.44.15 2.18.15 5.52 0 10-3.71 10-8.28S17.52 3 12 3z"/></svg>
+  </a>
+</div>
+<div class="mobile-fixed-cta">
+  <a href="tel:031-000-0000" class="mobile-cta-btn phone">전화 예약</a>
+  <a href="https://pf.kakao.com" target="_blank" rel="noopener" class="mobile-cta-btn kakao">카카오 상담</a>
+  <a href="contact.html" class="mobile-cta-btn reserve">진료 예약</a>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>

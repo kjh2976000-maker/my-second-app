@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>병원소개 | 바른몸 정형외과</title>
+  <meta name="description" content="바른몸 정형외과 대표원장 소개와 병원의 치료 철학을 안내합니다." />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* About Page Specific */
+    .about-intro { padding: 80px 0; background: #fff; }
+    .about-intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .about-doctor-card {
+      position: sticky;
+      top: 96px;
+    }
+    .about-doctor-photo {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(135deg, #c8d8e8, #a8bcd0);
+      border-radius: 24px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      position: relative;
+    }
+    .about-doctor-photo img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .about-doctor-photo .fallback-overlay {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #c8d8e8, #a8bcd0);
+      color: #4a6a8a;
+    }
+    .about-doctor-photo .fallback-overlay span { font-size: 6rem; }
+    .about-doctor-photo .fallback-overlay p { font-size: 1.1rem; font-weight: 700; margin-top: 8px; }
+    .doctor-name-card {
+      background: #f4f7fb;
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .doctor-name-card h3 { font-size: 1.3rem; font-weight: 900; color: #0a2240; margin-bottom: 4px; }
+    .doctor-name-card .title { font-size: 0.9rem; color: #2ec4b6; font-weight: 700; margin-bottom: 16px; display: block; }
+    .career-list { display: flex; flex-direction: column; gap: 8px; }
+    .career-list li { font-size: 0.88rem; color: #555; display: flex; gap: 8px; align-items: flex-start; }
+    .career-list li::before { content: '▸'; color: #2ec4b6; flex-shrink: 0; margin-top: 2px; }
+
+    .about-text h2 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 900; color: #0a2240; line-height: 1.3; margin-bottom: 24px; }
+    .about-text .lead {
+      font-size: 1.05rem;
+      color: #555;
+      line-height: 1.9;
+      margin-bottom: 32px;
+      padding: 24px;
+      background: #f8f9fc;
+      border-left: 4px solid #2ec4b6;
+      border-radius: 0 12px 12px 0;
+    }
+    .about-text p { font-size: 0.98rem; color: #555; line-height: 1.9; margin-bottom: 20px; }
+
+    .philosophy-section { padding: 80px 0; background: #f4f7fb; }
+    .philosophy-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .philosophy-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(10,34,64,0.07);
+      border: 1px solid #e8edf5;
+      transition: all 0.3s;
+    }
+    .philosophy-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(10,34,64,0.12);
+      border-color: #2ec4b6;
+    }
+    .philosophy-card .icon { font-size: 3rem; margin-bottom: 20px; }
+    .philosophy-card h3 { font-size: 1.1rem; font-weight: 800; color: #0a2240; margin-bottom: 12px; }
+    .philosophy-card p { font-size: 0.88rem; color: #666; line-height: 1.7; }
+
+    .promise-section { padding: 80px 0; background: #fff; }
+    .promise-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      margin-top: 48px;
+    }
+    .promise-item {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 28px;
+      background: #f8f9fc;
+      border-radius: 16px;
+      border: 1px solid #e4e8f0;
+      transition: all 0.3s;
+    }
+    .promise-item:hover { border-color: #2ec4b6; background: #f0fdfb; }
+    .promise-num {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #2ec4b6;
+      line-height: 1;
+      flex-shrink: 0;
+      width: 40px;
+    }
+    .promise-item h4 { font-size: 1rem; font-weight: 800; color: #0a2240; margin-bottom: 8px; }
+    .promise-item p { font-size: 0.88rem; color: #666; line-height: 1.6; }
+
+    .facility-section { padding: 80px 0; background: #f4f7fb; }
+    .facility-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .facility-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(10,34,64,0.07);
+      transition: transform 0.3s;
+    }
+    .facility-card:hover { transform: translateY(-4px); }
+    .facility-photo {
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, #c8d8e8, #a8bcd0);
+      position: relative;
+      overflow: hidden;
+    }
+    .facility-photo img { width:100%; height:100%; object-fit:cover; }
+    .facility-photo .photo-fallback {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      color: #4a6a8a;
+    }
+    .facility-photo .photo-fallback span { font-size: 3rem; margin-bottom: 8px; }
+    .facility-photo .photo-fallback p { font-size: 0.85rem; font-weight: 600; }
+    .facility-info { padding: 18px 20px; }
+    .facility-info h4 { font-size: 0.95rem; font-weight: 800; color: #0a2240; margin-bottom: 4px; }
+    .facility-info p { font-size: 0.82rem; color: #777; }
+
+    @media (max-width: 1024px) {
+      .about-intro-grid { grid-template-columns: 1fr; }
+      .about-doctor-card { position: static; max-width: 360px; margin: 0 auto 40px; }
+      .philosophy-cards { grid-template-columns: 1fr 1fr; }
+      .facility-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .philosophy-cards { grid-template-columns: 1fr; }
+      .promise-grid { grid-template-columns: 1fr; }
+      .facility-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">✚</span>
+      <span class="logo-text">바른몸 <strong>정형외과</strong></span>
+    </a>
+    <nav class="main-nav" id="main-nav">
+      <ul>
+        <li><a href="index.html">홈</a></li>
+        <li><a href="about.html" class="active">병원소개</a></li>
+        <li><a href="programs.html">진료 프로그램</a></li>
+        <li><a href="cases.html">치료 사례</a></li>
+        <li><a href="contact.html">상담 · 예약</a></li>
+      </ul>
+    </nav>
+    <a href="contact.html" class="btn btn-primary header-cta">진료 예약</a>
+    <button class="hamburger" id="hamburger" aria-label="메뉴 열기">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero-badge">ABOUT US</div>
+    <h1>병원소개</h1>
+    <p>치료의 끝은 진료실이 아니라, 환자의 일상입니다.</p>
+  </div>
+</section>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="container">
+    <a href="index.html">홈</a> <span>›</span> 병원소개
+  </div>
+</div>
+
+<!-- ABOUT INTRO -->
+<section class="about-intro">
+  <div class="container">
+    <div class="about-intro-grid">
+      <div class="about-doctor-card">
+        <div class="about-doctor-photo">
+          <img src="images/doctor-photo.jpg" alt="바른몸 정형외과 대표원장" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+          <div class="fallback-overlay" style="display:none">
+            <span>👨‍⚕️</span>
+            <p>대표원장</p>
+          </div>
+        </div>
+        <div class="doctor-name-card">
+          <h3>○○○ 원장</h3>
+          <span class="title">정형외과 전문의</span>
+          <ul class="career-list">
+            <li>연세대학교 의과대학 졸업</li>
+            <li>세브란스병원 정형외과 전공의</li>
+            <li>세브란스병원 정형외과 전임의</li>
+            <li>대학병원 정형외과 임상교수 역임</li>
+            <li>대한정형외과학회 정회원</li>
+            <li>대한스포츠의학회 정회원</li>
+            <li>체외충격파치료학회 정회원</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <div class="section-label">대표원장 인사말</div>
+        <h2>
+          통증을 빨리 없애는 의사가 아니라<br />
+          다시 아프지 않게 만드는 의사입니다.
+        </h2>
+        <div class="lead">
+          안녕하세요, 바른몸 정형외과 대표원장입니다.<br /><br />
+          저는 오랫동안 대학병원에서 근골격계 질환을 치료하면서
+          늘 하나의 질문을 마음에 품고 있었습니다.<br /><br />
+          <strong>"왜 치료를 받은 환자가 또 와야 하는 걸까?"</strong>
+        </div>
+        <p>
+          주사를 맞으면 며칠은 괜찮아집니다. 물리치료를 받으면 당장은 편해집니다.
+          그런데 몇 주 후, 몇 달 후 다시 같은 통증으로 돌아오는 환자들을 볼 때마다
+          저는 무언가 근본적인 부분을 놓치고 있다는 생각을 했습니다.
+        </p>
+        <p>
+          바른몸 정형외과는 그 질문에 대한 저의 답입니다.
+          통증을 빠르게 없애는 것이 아니라, 왜 아픈지를 먼저 찾고,
+          그 원인을 제거하는 치료를 합니다.
+        </p>
+        <p>
+          수술은 최후의 선택입니다. 저는 비수술 방법으로 해결 가능한 방법을
+          먼저 탐색하고, 체외충격파, 도수치료, 재활 운동을 체계적으로
+          병행하여 치료의 완성도를 높입니다.
+        </p>
+        <p>
+          과잉진료는 하지 않습니다. 필요한 치료만, 정직하게 설명드리겠습니다.
+          바른몸 정형외과는 환자 한 분 한 분의 일상 복귀를 진심으로 돕는 병원입니다.
+        </p>
+        <p style="font-weight: 700; color: #0a2240; font-size: 1.05rem; margin-top: 32px;">
+          "치료의 끝은 진료실이 아니라, 환자의 일상입니다."
+        </p>
+        <p style="color: #888; margin-top: 8px;">— 바른몸 정형외과 대표원장</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy-section">
+  <div class="container">
+    <div class="section-label center">진료 철학</div>
+    <h2 class="section-title center">바른몸이 지키는 3가지 원칙</h2>
+    <div class="philosophy-cards">
+      <div class="philosophy-card">
+        <div class="icon">🎯</div>
+        <h3>원인 중심 치료</h3>
+        <p>증상만 보는 치료가 아닌, 통증의 시작점을 찾아 근본 원인을 제거합니다. 한 번의 정확한 진단이 수십 번의 반복 치료보다 중요합니다.</p>
+      </div>
+      <div class="philosophy-card">
+        <div class="icon">🚫</div>
+        <h3>과잉진료 배제</h3>
+        <p>필요하지 않은 치료는 권유하지 않습니다. 환자에게 최적화된 최소한의 치료로 최대의 효과를 추구합니다.</p>
+      </div>
+      <div class="philosophy-card">
+        <div class="icon">🔄</div>
+        <h3>장기적 개선 목표</h3>
+        <p>일시적 통증 감소가 아닌, 재발 없는 회복이 목표입니다. 사후 관리와 생활 습관 교정까지 함께 책임집니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMISES -->
+<section class="promise-section">
+  <div class="container">
+    <div class="section-label center">바른몸의 약속</div>
+    <h2 class="section-title center">환자에게 드리는 4가지 약속</h2>
+    <div class="promise-grid">
+      <div class="promise-item">
+        <div class="promise-num">01</div>
+        <div>
+          <h4>충분한 진료 시간 보장</h4>
+          <p>3분 진료는 없습니다. 충분한 시간 동안 증상을 듣고, 원인을 설명하고, 치료 방향을 함께 결정합니다.</p>
+        </div>
+      </div>
+      <div class="promise-item">
+        <div class="promise-num">02</div>
+        <div>
+          <h4>정직한 치료 설명</h4>
+          <p>치료의 이유, 방법, 기대 효과를 명확히 설명합니다. 환자가 이해하고 동의한 치료만 진행합니다.</p>
+        </div>
+      </div>
+      <div class="promise-item">
+        <div class="promise-num">03</div>
+        <div>
+          <h4>비수술 우선 원칙</h4>
+          <p>수술이 반드시 필요한 경우가 아니라면, 비수술적 방법을 최우선으로 탐색합니다.</p>
+        </div>
+      </div>
+      <div class="promise-item">
+        <div class="promise-num">04</div>
+        <div>
+          <h4>재발 방지 관리 시스템</h4>
+          <p>치료가 끝난 후에도 재발 방지를 위한 운동 처방과 생활 습관 교정을 지속적으로 지원합니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITY -->
+<section class="facility-section">
+  <div class="container">
+    <div class="section-label center">시설 안내</div>
+    <h2 class="section-title center">쾌적하고 전문적인 치료 환경</h2>
+    <div class="facility-grid">
+      <div class="facility-card">
+        <div class="facility-photo">
+          <img src="images/reception.jpg" alt="바른몸 정형외과 접수 데스크" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+          <div class="photo-fallback" style="display:none"><span>🏢</span><p>접수 · 대기실</p></div>
+        </div>
+        <div class="facility-info">
+          <h4>접수 · 대기실</h4>
+          <p>편안한 분위기의 대기 공간</p>
+        </div>
+      </div>
+      <div class="facility-card">
+        <div class="facility-photo">
+          <img src="images/manual-therapy.jpg" alt="도수치료실" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+          <div class="photo-fallback" style="display:none"><span>🙌</span><p>도수치료실</p></div>
+        </div>
+        <div class="facility-info">
+          <h4>도수치료실</h4>
+          <p>전문 치료사 1:1 도수 치료 공간</p>
+        </div>
+      </div>
+      <div class="facility-card">
+        <div class="facility-photo">
+          <img src="images/exercise-therapy.jpg" alt="운동치료실" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+          <div class="photo-fallback" style="display:none"><span>🏃</span><p>운동치료실</p></div>
+        </div>
+        <div class="facility-info">
+          <h4>운동치료실</h4>
+          <p>맞춤 재활 운동 프로그램 공간</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo logo-white">
+          <span class="logo-icon">✚</span>
+          <span class="logo-text">바른몸 <strong>정형외과</strong></span>
+        </a>
+        <p class="footer-tagline">통증을 바로잡고, 몸을 바로 세우는 병원</p>
+      </div>
+      <div class="footer-info">
+        <div class="footer-hours">
+          <h4>진료시간</h4>
+          <ul>
+            <li><span>평일</span> 09:00 – 18:00</li>
+            <li><span>토요일</span> 09:00 – 13:00</li>
+            <li><span>점심시간</span> 13:00 – 14:00</li>
+            <li><span>일/공휴일</span> 휴진</li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>연락처</h4>
+          <p><a href="tel:031-000-0000">📞 031-000-0000</a></p>
+          <p>📍 경기도 ○○시 ○○구 ○○로 000</p>
+        </div>
+      </div>
+      <div class="footer-nav">
+        <h4>바로가기</h4>
+        <ul>
+          <li><a href="about.html">병원소개</a></li>
+          <li><a href="programs.html">진료 프로그램</a></li>
+          <li><a href="cases.html">치료 사례</a></li>
+          <li><a href="contact.html">상담 · 예약</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 바른몸 정형외과. All rights reserved.</p>
+      <p class="footer-legal">사업자등록번호: 000-00-00000 | 대표: ○○○</p>
+    </div>
+  </div>
+</footer>
+
+<div class="floating-cta">
+  <a href="tel:031-000-0000" class="float-btn float-phone" title="전화 예약">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+  </a>
+  <a href="https://pf.kakao.com" target="_blank" rel="noopener" class="float-btn float-kakao" title="카카오 상담">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.71 2 11.28c0 2.88 1.68 5.42 4.23 6.97l-1.08 4.02 4.67-2.31c.71.1 1.44.15 2.18.15 5.52 0 10-3.71 10-8.28S17.52 3 12 3z"/></svg>
+  </a>
+</div>
+
+<div class="mobile-fixed-cta">
+  <a href="tel:031-000-0000" class="mobile-cta-btn phone">전화 예약</a>
+  <a href="https://pf.kakao.com" target="_blank" rel="noopener" class="mobile-cta-btn kakao">카카오 상담</a>
+  <a href="contact.html" class="mobile-cta-btn reserve">진료 예약</a>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>

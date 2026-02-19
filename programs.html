@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>진료 프로그램 | 바른몸 정형외과</title>
+  <meta name="description" content="체외충격파, 도수치료, 재활운동치료 등 바른몸 정형외과의 비수술 치료 프로그램을 안내합니다." />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* Program-specific styles */
+    .program-nav {
+      background: #fff;
+      border-bottom: 2px solid #f0f2f6;
+      position: sticky;
+      top: 72px;
+      z-index: 100;
+    }
+    .program-nav-inner {
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .program-nav-inner::-webkit-scrollbar { display: none; }
+    .program-nav-link {
+      padding: 16px 24px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #888;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+      display: block;
+      margin-bottom: -2px;
+    }
+    .program-nav-link:hover, .program-nav-link.active {
+      color: #0a2240;
+      border-bottom-color: #2ec4b6;
+    }
+
+    /* Condition Section */
+    .condition-section { padding: 80px 0; }
+    .condition-section:nth-child(even) { background: #f4f7fb; }
+
+    .condition-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      margin-bottom: 64px;
+    }
+    .condition-header.reverse { direction: rtl; }
+    .condition-header.reverse > * { direction: ltr; }
+
+    .condition-img-wrap {
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, #c8d8e8, #a8bcd0);
+      position: relative;
+    }
+    .condition-img-wrap img { width:100%; height:100%; object-fit:cover; }
+    .condition-img-wrap .photo-fallback {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      color: #4a6a8a;
+    }
+    .condition-img-wrap .photo-fallback span { font-size: 5rem; }
+    .condition-img-wrap .photo-fallback p { font-size: 1rem; font-weight: 600; margin-top: 8px; }
+
+    .condition-tag {
+      display: inline-block;
+      background: #edfaf9;
+      color: #2ec4b6;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 100px;
+      border: 1px solid #2ec4b6;
+      margin-bottom: 16px;
+    }
+    .condition-title {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 900;
+      color: #0a2240;
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+    .condition-desc {
+      font-size: 0.98rem;
+      color: #555;
+      line-height: 1.9;
+      margin-bottom: 28px;
+    }
+    .symptom-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+    .symptom-list li {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.92rem; color: #444;
+    }
+    .symptom-list li::before {
+      content: '✓';
+      width: 22px; height: 22px;
+      background: #2ec4b6;
+      color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* Treatment Methods */
+    .treatment-methods { margin-top: 48px; }
+    .treatment-methods h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #0a2240;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e4e8f0;
+    }
+    .methods-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .method-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px 20px;
+      border: 1.5px solid #e4e8f0;
+      transition: all 0.3s;
+    }
+    .method-card:hover {
+      border-color: #2ec4b6;
+      box-shadow: 0 8px 28px rgba(46,196,182,0.12);
+      transform: translateY(-3px);
+    }
+    .method-icon { font-size: 2rem; margin-bottom: 12px; }
+    .method-card h4 { font-size: 0.95rem; font-weight: 800; color: #0a2240; margin-bottom: 8px; }
+    .method-card p { font-size: 0.84rem; color: #666; line-height: 1.6; }
+
+    /* Therapy Detail Cards */
+    .therapy-detail { padding: 80px 0; background: #fff; }
+    .therapy-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 48px;
+    }
+    .therapy-detail-card {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid #e4e8f0;
+      box-shadow: 0 4px 20px rgba(10,34,64,0.06);
+      transition: all 0.3s;
+    }
+    .therapy-detail-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(10,34,64,0.12);
+      border-color: #2ec4b6;
+    }
+    .therapy-detail-photo {
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, #c8d8e8, #a8bcd0);
+      position: relative;
+      overflow: hidden;
+    }
+    .therapy-detail-photo img { width:100%; height:100%; object-fit:cover; }
+    .therapy-detail-photo .photo-label {
+      position: absolute; top:16px; left:16px;
+      background: rgba(10,34,64,0.85);
+      color: #fff; font-size: 0.78rem; font-weight: 800;
+      padding: 5px 14px; border-radius: 100px;
+      border: 1px solid rgba(46,196,182,0.4);
+    }
+    .therapy-detail-photo .photo-fallback {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      color: #4a6a8a;
+    }
+    .therapy-detail-photo .photo-fallback span { font-size: 4rem; margin-bottom: 8px; }
+    .therapy-detail-photo .photo-fallback p { font-size: 0.9rem; font-weight: 600; }
+    .therapy-detail-body { padding: 28px; }
+    .therapy-detail-body h3 { font-size: 1.1rem; font-weight: 800; color: #0a2240; margin-bottom: 12px; }
+    .therapy-detail-body p { font-size: 0.9rem; color: #666; line-height: 1.7; margin-bottom: 16px; }
+    .therapy-effects { display: flex; flex-wrap: wrap; gap: 8px; }
+    .effect-tag {
+      background: #f0fdfb;
+      border: 1px solid #2ec4b6;
+      color: #2ec4b6;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+
+    /* Who Is It For */
+    .who-section { padding: 64px 0; background: #0a2240; }
+    .who-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 40px;
+    }
+    .who-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .who-card:hover {
+      background: rgba(46,196,182,0.12);
+      border-color: rgba(46,196,182,0.4);
+    }
+    .who-icon { font-size: 2.5rem; margin-bottom: 14px; }
+    .who-card h4 { font-size: 0.95rem; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .who-card p { font-size: 0.84rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+    @media (max-width: 1024px) {
+      .methods-grid { grid-template-columns: 1fr 1fr; }
+      .therapy-detail-grid { grid-template-columns: 1fr; }
+      .who-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .condition-header { grid-template-columns: 1fr; gap: 32px; }
+      .condition-header.reverse { direction: ltr; }
+      .methods-grid { grid-template-columns: 1fr; }
+      .who-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">✚</span>
+      <span class="logo-text">바른몸 <strong>정형외과</strong></span>
+    </a>
+    <nav class="main-nav" id="main-nav">
+      <ul>
+        <li><a href="index.html">홈</a></li>
+        <li><a href="about.html">병원소개</a></li>
+        <li><a href="programs.html" class="active">진료 프로그램</a></li>
+        <li><a href="cases.html">치료 사례</a></li>
+        <li><a href="contact.html">상담 · 예약</a></li>
+      </ul>
+    </nav>
+    <a href="contact.html" class="btn btn-primary header-cta">진료 예약</a>
+    <button class="hamburger" id="hamburger" aria-label="메뉴 열기">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero-badge">PROGRAMS</div>
+    <h1>진료 프로그램</h1>
+    <p>비수술 중심의 체계적인 치료로 통증의 근본 원인을 해결합니다.</p>
+  </div>
+</section>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="container">
+    <a href="index.html">홈</a> <span>›</span> 진료 프로그램
+  </div>
+</div>
+
+<!-- PROGRAM NAV -->
+<nav class="program-nav">
+  <div class="container">
+    <div class="program-nav-inner">
+      <a href="#back" class="program-nav-link active">허리 통증</a>
+      <a href="#neck" class="program-nav-link">목 · 어깨 통증</a>
+      <a href="#knee" class="program-nav-link">무릎 통증</a>
+      <a href="#sports" class="program-nav-link">스포츠 손상</a>
+      <a href="#manual" class="program-nav-link">도수치료</a>
+      <a href="#rehab" class="program-nav-link">재활운동치료</a>
+    </div>
+  </div>
+</nav>
+
+<!-- BACK PAIN -->
+<section class="condition-section" id="back">
+  <div class="container">
+    <div class="condition-header">
+      <div class="condition-img-wrap">
+        <img src="images/pelvis-pain.jpg" alt="허리 골반 통증 부위" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+        <div class="photo-fallback" style="display:none"><span>🦴</span><p>허리 · 골반 통증</p></div>
+      </div>
+      <div>
+        <span class="condition-tag">허리 통증</span>
+        <h2 class="condition-title">
+          허리 · 골반 통증,<br />
+          원인 없이는 치료도 없습니다.
+        </h2>
+        <p class="condition-desc">
+          허리 통증은 단순한 근육 긴장부터 디스크, 척추관협착증, 골반 불균형까지 다양한 원인이 있습니다.
+          바른몸은 영상 검사와 기능 평가를 통해 정확한 원인을 파악하고 맞춤 치료를 제공합니다.
+        </p>
+        <ul class="symptom-list">
+          <li>앉거나 설 때마다 허리가 아프신 분</li>
+          <li>주사를 맞아도 반복적으로 재발하시는 분</li>
+          <li>다리까지 저리거나 당기는 분</li>
+          <li>골반이 틀어진 것 같다고 느끼시는 분</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary">허리 통증 상담 예약 →</a>
+      </div>
+    </div>
+    <div class="treatment-methods">
+      <h3>바른몸의 허리 통증 치료법</h3>
+      <div class="methods-grid">
+        <div class="method-card">
+          <div class="method-icon">⚡</div>
+          <h4>체외충격파 치료</h4>
+          <p>충격파를 이용해 굳어진 조직을 이완시키고 혈액 순환을 촉진하여 통증을 근본적으로 완화합니다.</p>
+        </div>
+        <div class="method-card">
+          <div class="method-icon">🙌</div>
+          <h4>도수치료</h4>
+          <p>전문 치료사의 손기술로 척추 정렬을 교정하고, 주변 근육과 인대의 긴장을 해소합니다.</p>
+        </div>
+        <div class="method-card">
+          <div class="method-icon">💪</div>
+          <h4>코어 강화 재활운동</h4>
+          <p>허리를 지지하는 심부 근육을 강화하여 재발을 방지하고 일상에서도 통증 없이 지낼 수 있게 합니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NECK / SHOULDER -->
+<section class="condition-section bg-light" id="neck">
+  <div class="container">
+    <div class="condition-header reverse">
+      <div class="condition-img-wrap">
+        <img src="images/neck-pain.jpg" alt="목 어깨 통증" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+        <div class="photo-fallback" style="display:none"><span>🤕</span><p>목 · 어깨 통증</p></div>
+      </div>
+      <div>
+        <span class="condition-tag">목 · 어깨 통증</span>
+        <h2 class="condition-title">
+          반복되는 목 · 어깨 통증,<br />
+          자세 교정이 답입니다.
+        </h2>
+        <p class="condition-desc">
+          스마트폰, 데스크워크로 인한 거북목, 어깨 충돌 증후군, 회전근개 손상 등
+          현대인에게 가장 흔한 근골격계 질환입니다. 단순 마사지가 아닌 근본적 자세 교정이 필요합니다.
+        </p>
+        <ul class="symptom-list">
+          <li>업무 후 목, 어깨가 뻐근하거나 두통이 오는 분</li>
+          <li>팔을 들어올릴 때 어깨에 통증이 있는 분</li>
+          <li>거북목, 굽은 등이 심해진 분</li>
+          <li>목 디스크로 팔까지 저린 분</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary">목 · 어깨 상담 예약 →</a>
+      </div>
+    </div>
+    <div class="treatment-methods">
+      <h3>바른몸의 목 · 어깨 통증 치료법</h3>
+      <div class="methods-grid">
+        <div class="method-card">
+          <div class="method-icon">🔧</div>
+          <h4>경추 교정 도수치료</h4>
+          <p>경추의 정렬을 바로잡고 관절 가동성을 개선하여 신경 압박으로 인한 통증을 해소합니다.</p>
+        </div>
+        <div class="method-card">
+          <div class="method-icon">⚡</div>
+          <h4>체외충격파 + 프롤로 주사</h4>
+          <p>손상된 회전근개와 인대를 재생 치료하여 수술 없이 어깨 기능을 회복시킵니다.</p>
+        </div>
+        <div class="method-card">
+          <div class="method-icon">🏋️</div>
+          <h4>자세 교정 운동치료</h4>
+          <p>경추 안정화 운동과 흉추 가동성 훈련으로 올바른 자세를 회복하고 재발을 예방합니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KNEE -->
+<section class="condition-section" id="knee">
+  <div class="container">
+    <div class="condition-header">
+      <div class="condition-img-wrap">
+        <img src="images/knee-pain.jpg" alt="무릎 통증" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+        <div class="photo-fallback" style="display:none"><span>🦵</span><p>무릎 통증</p></div>
+      </div>
+      <div>
+        <span class="condition-tag">무릎 통증</span>
+        <h2 class="condition-title">
+          수술 없이 무릎을<br />
+          회복할 수 있습니다.
+        </h2>
+        <p class="condition-desc">
+          무릎 연골 손상, 슬개골 통증, 반월연골판 손상, 퇴행성 관절염 등
+          다양한 무릎 질환을 비수술 치료로 접근합니다.
+          수술을 고려하기 전에 반드시 확인해야 할 선택이 있습니다.
+        </p>
+        <ul class="symptom-list">
+          <li>계단 오르내릴 때 무릎이 아픈 분</li>
+          <li>오래 앉았다 일어설 때 무릎이 뻑뻑한 분</li>
+          <li>수술을 피하고 싶으신 분</li>
+          <li>운동 중 무릎 손상을 입으신 분</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary">무릎 통증 상담 예약 →</a>
+      </div>
+    </div>
+    <div class="treatment-methods">
+      <h3>바른몸의 무릎 통증 치료법</h3>
+      <div class="methods-grid">
+        <div class="method-card">
+          <div class="method-icon">⚡</div>
+          <h4>체외충격파 집중 치료</h4>
+          <p>연골 재생을 촉진하고 염증을 감소시켜 수술 없이 무릎 기능을 회복합니다.</p>
+        </div>
+        <div class="method-card">
+          <div class="method-icon">💉</div>
+          <h4>재생 주사 치료</h4>
+          <p>히알루론산 및 재생 치료를 통해 관절액을 보충하고 연골 보호 효과를 높입니다.</p>
+        </div>
+        <div class="method-card">
+          <div class="method-icon">🏃</div>
+          <h4>무릎 근력 재활운동</h4>
+          <p>대퇴사두근과 슬굴곡근 균형 강화 훈련으로 무릎 관절의 안정성을 회복시킵니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPORTS -->
+<section class="condition-section bg-light" id="sports">
+  <div class="container">
+    <div class="condition-header reverse">
+      <div class="condition-img-wrap">
+        <img src="images/sports-injury.jpg" alt="스포츠 손상" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+        <div class="photo-fallback" style="display:none"><span>⚽</span><p>스포츠 손상</p></div>
+      </div>
+      <div>
+        <span class="condition-tag">스포츠 손상</span>
+        <h2 class="condition-title">
+          빠른 복귀,<br />
+          정확한 재활이 답입니다.
+        </h2>
+        <p class="condition-desc">
+          스포츠 손상은 빠른 초기 대응과 정확한 재활 치료가 핵심입니다.
+          바른몸은 스포츠의학 전문 지식을 기반으로 부상의 정확한 진단부터
+          복귀 프로그램까지 체계적으로 관리합니다.
+        </p>
+        <ul class="symptom-list">
+          <li>운동 중 발목 · 무릎 · 어깨 부상을 입으신 분</li>
+          <li>인대 손상 후 재활이 필요하신 분</li>
+          <li>수술 후 복귀 재활이 필요하신 분</li>
+          <li>만성 스포츠 과부하 손상이 있는 분</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary">스포츠 손상 상담 예약 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THERAPY DETAILS: 도수 & 재활 -->
+<section class="therapy-detail" id="manual">
+  <div class="container">
+    <div class="section-label center">치료 방법 상세</div>
+    <h2 class="section-title center">도수치료 & 재활운동치료</h2>
+    <p class="section-desc center">전문 치료사와 함께하는 1:1 맞춤 치료 프로그램</p>
+    <div class="therapy-detail-grid">
+      <div class="therapy-detail-card">
+        <div class="therapy-detail-photo">
+          <img src="images/manual-therapy.jpg" alt="도수치료실 치료 모습" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'; this.nextElementSibling.nextElementSibling.style.display='block'" />
+          <div class="photo-fallback" style="display:none"><span>🙌</span><p>도수치료실 치료 모습</p></div>
+          <div class="photo-label" style="">도수치료실</div>
+        </div>
+        <div class="therapy-detail-body" id="manual-body">
+          <h3>도수치료 (Manual Therapy)</h3>
+          <p>
+            전문 도수치료사가 직접 손으로 척추와 관절의 정렬을 교정하고
+            근막, 인대, 관절의 기능을 회복시키는 치료법입니다.
+            바른몸의 도수치료는 단순한 마사지와 다릅니다.
+            정밀한 평가를 기반으로 개인 맞춤형 치료 계획을 수립하여 진행합니다.
+          </p>
+          <div class="therapy-effects">
+            <span class="effect-tag">척추 정렬 교정</span>
+            <span class="effect-tag">관절 가동성 회복</span>
+            <span class="effect-tag">근막 이완</span>
+            <span class="effect-tag">신경 압박 해소</span>
+            <span class="effect-tag">자세 교정</span>
+          </div>
+        </div>
+      </div>
+      <div class="therapy-detail-card" id="rehab">
+        <div class="therapy-detail-photo">
+          <img src="images/exercise-therapy.jpg" alt="운동치료실 재활 모습" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'; this.nextElementSibling.nextElementSibling.style.display='block'" />
+          <div class="photo-fallback" style="display:none"><span>🏃</span><p>운동치료실 재활 모습</p></div>
+          <div class="photo-label">운동치료실</div>
+        </div>
+        <div class="therapy-detail-body">
+          <h3>재활운동치료 (Exercise Therapy)</h3>
+          <p>
+            전문 재활치료사가 상주하여 환자 개인의 상태와 목표에 맞는
+            운동 프로그램을 처방하고 지도합니다.
+            단순 운동이 아닌, 기능 회복과 재발 방지를 목표로 설계된
+            과학적 재활 운동 프로그램입니다.
+          </p>
+          <div class="therapy-effects">
+            <span class="effect-tag">근력 강화</span>
+            <span class="effect-tag">유연성 회복</span>
+            <span class="effect-tag">균형 훈련</span>
+            <span class="effect-tag">코어 안정화</span>
+            <span class="effect-tag">재발 방지</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IS IT FOR -->
+<section class="who-section">
+  <div class="container">
+    <div class="section-label center light">이런 분께 추천합니다</div>
+    <h2 class="section-title center light">바른몸 치료가 필요한 분</h2>
+    <div class="who-grid">
+      <div class="who-card">
+        <div class="who-icon">🚫</div>
+        <h4>수술을 피하고 싶으신 분</h4>
+        <p>수술이 최후의 선택이 될 수 있도록 비수술 방법을 먼저 탐색합니다.</p>
+      </div>
+      <div class="who-card">
+        <div class="who-icon">🔄</div>
+        <h4>반복 통증으로 고생하시는 분</h4>
+        <p>같은 부위가 계속 아프신 분께 원인 치료로 재발의 고리를 끊어드립니다.</p>
+      </div>
+      <div class="who-card">
+        <div class="who-icon">💼</div>
+        <h4>직장인 · 데스크워커</h4>
+        <p>장시간 앉아서 일하는 분들의 자세 교정과 근골격계 관리를 도웁니다.</p>
+      </div>
+      <div class="who-card">
+        <div class="who-icon">⚽</div>
+        <h4>운동하는 분</h4>
+        <p>스포츠 손상의 정확한 재활로 빠른 현장 복귀를 지원합니다.</p>
+      </div>
+      <div class="who-card">
+        <div class="who-icon">👴</div>
+        <h4>중장년층 만성 통증</h4>
+        <p>오래된 통증도 포기하지 않습니다. 나이에 맞는 맞춤 치료를 설계합니다.</p>
+      </div>
+      <div class="who-card">
+        <div class="who-icon">🏠</div>
+        <h4>일상 복귀가 목표인 분</h4>
+        <p>진료실이 아닌, 환자의 일상으로 완전히 돌아가는 것이 바른몸의 목표입니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo logo-white">
+          <span class="logo-icon">✚</span>
+          <span class="logo-text">바른몸 <strong>정형외과</strong></span>
+        </a>
+        <p class="footer-tagline">통증을 바로잡고, 몸을 바로 세우는 병원</p>
+      </div>
+      <div class="footer-info">
+        <div class="footer-hours">
+          <h4>진료시간</h4>
+          <ul>
+            <li><span>평일</span> 09:00 – 18:00</li>
+            <li><span>토요일</span> 09:00 – 13:00</li>
+            <li><span>점심시간</span> 13:00 – 14:00</li>
+            <li><span>일/공휴일</span> 휴진</li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>연락처</h4>
+          <p><a href="tel:031-000-0000">📞 031-000-0000</a></p>
+          <p>📍 경기도 ○○시 ○○구 ○○로 000</p>
+        </div>
+      </div>
+      <div class="footer-nav">
+        <h4>바로가기</h4>
+        <ul>
+          <li><a href="about.html">병원소개</a></li>
+          <li><a href="programs.html">진료 프로그램</a></li>
+          <li><a href="cases.html">치료 사례</a></li>
+          <li><a href="contact.html">상담 · 예약</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 바른몸 정형외과. All rights reserved.</p>
+      <p class="footer-legal">사업자등록번호: 000-00-00000 | 대표: ○○○</p>
+    </div>
+  </div>
+</footer>
+
+<div class="floating-cta">
+  <a href="tel:031-000-0000" class="float-btn float-phone" title="전화 예약">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+  </a>
+  <a href="https://pf.kakao.com" target="_blank" rel="noopener" class="float-btn float-kakao" title="카카오 상담">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.71 2 11.28c0 2.88 1.68 5.42 4.23 6.97l-1.08 4.02 4.67-2.31c.71.1 1.44.15 2.18.15 5.52 0 10-3.71 10-8.28S17.52 3 12 3z"/></svg>
+  </a>
+</div>
+<div class="mobile-fixed-cta">
+  <a href="tel:031-000-0000" class="mobile-cta-btn phone">전화 예약</a>
+  <a href="https://pf.kakao.com" target="_blank" rel="noopener" class="mobile-cta-btn kakao">카카오 상담</a>
+  <a href="contact.html" class="mobile-cta-btn reserve">진료 예약</a>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>

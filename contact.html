@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>상담 · 예약 | 바른몸 정형외과</title>
+  <meta name="description" content="바른몸 정형외과 진료 예약 및 상담 안내. 전화, 카카오톡, 네이버 예약 가능합니다." />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* Contact Specific Styles */
+    .contact-main { padding: 64px 0; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    /* Contact Methods */
+    .contact-methods { display: flex; flex-direction: column; gap: 16px; }
+    .contact-method-card {
+      background: #fff;
+      border: 1.5px solid #e4e8f0;
+      border-radius: 20px;
+      padding: 28px;
+      transition: all 0.3s;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .contact-method-card:hover {
+      border-color: #2ec4b6;
+      box-shadow: 0 8px 28px rgba(46,196,182,0.12);
+      transform: translateY(-2px);
+    }
+    .contact-method-card.featured {
+      border-color: #2ec4b6;
+      background: linear-gradient(135deg, #f0fdfb, #e8f9f7);
+    }
+    .method-icon-wrap {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+    .method-icon-wrap.phone { background: #0a2240; }
+    .method-icon-wrap.kakao { background: #fee500; }
+    .method-icon-wrap.naver { background: #03c75a; }
+    .method-icon-wrap.walk { background: #f4f7fb; }
+    .method-info h3 { font-size: 1rem; font-weight: 800; color: #0a2240; margin-bottom: 4px; }
+    .method-info p { font-size: 0.88rem; color: #666; line-height: 1.6; margin-bottom: 12px; }
+    .method-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      transition: all 0.2s;
+    }
+    .method-link.phone { background: #0a2240; color: #fff; }
+    .method-link.phone:hover { background: #0d3060; }
+    .method-link.kakao { background: #fee500; color: #3c1e1e; }
+    .method-link.kakao:hover { background: #f0d900; }
+    .method-link.naver { background: #03c75a; color: #fff; }
+    .method-link.naver:hover { background: #02a84a; }
+    .method-link.map { background: #0a2240; color: #fff; }
+    .method-link.map:hover { background: #0d3060; }
+
+    /* Hours Card */
+    .hours-card {
+      background: #fff;
+      border: 1px solid #e4e8f0;
+      border-radius: 20px;
+      padding: 32px;
+      margin-top: 16px;
+    }
+    .hours-card h3 { font-size: 1rem; font-weight: 800; color: #0a2240; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid #f0f2f6; }
+    .hours-table { width: 100%; border-collapse: collapse; }
+    .hours-table tr { border-bottom: 1px solid #f8f9fc; }
+    .hours-table tr:last-child { border-bottom: none; }
+    .hours-table td { padding: 10px 0; font-size: 0.9rem; color: #555; }
+    .hours-table td:first-child { font-weight: 700; color: #0a2240; min-width: 80px; }
+    .hours-table .today td { color: #2ec4b6; }
+    .hours-table .today td:first-child { color: #2ec4b6; }
+    .lunch-note {
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: #f8f9fc;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: #888;
+    }
+
+    /* Inquiry Form */
+    .inquiry-form-wrap {
+      background: #fff;
+      border: 1px solid #e4e8f0;
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 8px 32px rgba(10,34,64,0.08);
+    }
+    .form-head { margin-bottom: 28px; }
+    .form-head h2 { font-size: 1.4rem; font-weight: 900; color: #0a2240; margin-bottom: 6px; }
+    .form-head p { font-size: 0.9rem; color: #888; }
+
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #0a2240;
+      margin-bottom: 7px;
+    }
+    .form-group label .required { color: #2ec4b6; margin-left: 2px; }
+    .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid #e4e8f0;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: #1a1a2e;
+      background: #fafbfc;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-control:focus { border-color: #2ec4b6; background: #fff; }
+    .form-control::placeholder { color: #bbb; }
+    textarea.form-control { resize: vertical; min-height: 120px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .pain-checkboxes {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .pain-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: #444;
+      cursor: pointer;
+    }
+    .pain-check input[type="checkbox"] { width: 17px; height: 17px; accent-color: #2ec4b6; cursor: pointer; }
+
+    .privacy-notice {
+      background: #f8f9fc;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.8rem;
+      color: #888;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .privacy-notice strong { color: #0a2240; }
+    .privacy-agree {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: #444;
+      margin-bottom: 20px;
+      cursor: pointer;
+    }
+    .privacy-agree input { width: 17px; height: 17px; accent-color: #2ec4b6; }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #0a2240, #0d3060);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .submit-btn:hover { background: linear-gradient(135deg, #0d3060, #1a4a8a); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(10,34,64,0.3); }
+    .submit-note { text-align: center; font-size: 0.8rem; color: #aaa; margin-top: 10px; }
+
+    /* Map Section */
+    .map-section { padding: 64px 0; background: #f4f7fb; }
+    .map-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .map-wrap {
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      background: #dde6f0;
+      position: relative;
+    }
+    .map-placeholder {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      color: #4a6a8a;
+      text-align: center;
+      padding: 20px;
+    }
+    .map-placeholder span { font-size: 4rem; margin-bottom: 12px; }
+    .map-placeholder p { font-size: 0.9rem; font-weight: 600; color: #0a2240; margin-bottom: 8px; }
+    .map-placeholder small { font-size: 0.8rem; color: #888; }
+
+    .location-info { padding: 8px 0; }
+    .location-info h3 { font-size: 1.2rem; font-weight: 900; color: #0a2240; margin-bottom: 24px; }
+    .location-detail { display: flex; flex-direction: column; gap: 16px; margin-bottom: 28px; }
+    .location-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .location-item-icon {
+      width: 40px; height: 40px;
+      background: #edf2f7;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .location-item strong { display: block; font-size: 0.9rem; font-weight: 800; color: #0a2240; margin-bottom: 3px; }
+    .location-item p { font-size: 0.88rem; color: #666; line-height: 1.6; }
+    .transit-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .transit-tag {
+      background: #fff;
+      border: 1px solid #e4e8f0;
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #555;
+    }
+
+    .naver-map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #03c75a;
+      color: #fff;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+    .naver-map-btn:hover { background: #02a84a; transform: translateY(-2px); }
+
+    /* Quick CTA Cards */
+    .quick-cta { padding: 48px 0 64px; }
+    .quick-cta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .quick-cta-card {
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      text-decoration: none;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+    }
+    .quick-cta-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.15); }
+    .quick-cta-card.phone-card { background: #0a2240; color: #fff; }
+    .quick-cta-card.kakao-card { background: #fee500; color: #3c1e1e; }
+    .quick-cta-card.naver-card { background: #03c75a; color: #fff; }
+    .quick-cta-icon { font-size: 2.5rem; margin-bottom: 14px; display: block; }
+    .quick-cta-card h3 { font-size: 1.05rem; font-weight: 900; margin-bottom: 6px; }
+    .quick-cta-card p { font-size: 0.85rem; opacity: 0.8; line-height: 1.5; }
+
+    @media (max-width: 1024px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .map-inner { grid-template-columns: 1fr; }
+      .quick-cta-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .form-row { grid-template-columns: 1fr; }
+      .inquiry-form-wrap { padding: 24px 20px; }
+      .pain-checkboxes { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">✚</span>
+      <span class="logo-text">바른몸 <strong>정형외과</strong></span>
+    </a>
+    <nav class="main-nav" id="main-nav">
+      <ul>
+        <li><a href="index.html">홈</a></li>
+        <li><a href="about.html">병원소개</a></li>
+        <li><a href="programs.html">진료 프로그램</a></li>
+        <li><a href="cases.html">치료 사례</a></li>
+        <li><a href="contact.html" class="active">상담 · 예약</a></li>
+      </ul>
+    </nav>
+    <a href="tel:031-000-0000" class="btn btn-primary header-cta">전화 예약</a>
+    <button class="hamburger" id="hamburger" aria-label="메뉴 열기">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero-badge">CONTACT</div>
+    <h1>상담 · 예약</h1>
+    <p>치료 상담은 비용이 들지 않습니다.<br />지금 통증 상황을 먼저 말씀해주세요.</p>
+  </div>
+</section>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="container">
+    <a href="index.html">홈</a> <span>›</span> 상담 · 예약
+  </div>
+</div>
+
+<!-- CONTACT MAIN -->
+<section class="contact-main">
+  <div class="container">
+    <div class="contact-grid">
+      <!-- Left: Contact Methods + Hours -->
+      <div>
+        <div class="section-label">상담 방법</div>
+        <h2 class="section-title" style="font-size:1.5rem; margin-bottom:24px">편하신 방법으로<br />연락해 주세요.</h2>
+
+        <div class="contact-methods">
+          <div class="contact-method-card featured">
+            <div class="method-icon-wrap phone">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            </div>
+            <div class="method-info">
+              <h3>전화 예약 (추천)</h3>
+              <p>전화 예약 시 원하시는 시간대와 담당 원장님을 바로 확인하실 수 있습니다. 궁금한 사항도 즉시 답변 드립니다.</p>
+              <a href="tel:031-000-0000" class="method-link phone">📞 031-000-0000</a>
+            </div>
+          </div>
+
+          <div class="contact-method-card">
+            <div class="method-icon-wrap kakao">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="#3c1e1e"><path d="M12 3C6.48 3 2 6.71 2 11.28c0 2.88 1.68 5.42 4.23 6.97l-1.08 4.02 4.67-2.31c.71.1 1.44.15 2.18.15 5.52 0 10-3.71 10-8.28S17.52 3 12 3z"/></svg>
+            </div>
+            <div class="method-info">
+              <h3>카카오톡 상담</h3>
+              <p>카카오톡으로 증상을 설명해 주시면 메시지로 답변 드립니다. 사진 전송도 가능합니다.</p>
+              <a href="https://pf.kakao.com" target="_blank" rel="noopener" class="method-link kakao">카카오톡 채널 바로가기</a>
+            </div>
+          </div>
+
+          <div class="contact-method-card">
+            <div class="method-icon-wrap naver">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M16.273 12.845L7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z"/></svg>
+            </div>
+            <div class="method-info">
+              <h3>네이버 예약</h3>
+              <p>네이버 예약으로 원하시는 날짜와 시간을 직접 선택하여 예약하실 수 있습니다.</p>
+              <a href="https://booking.naver.com" target="_blank" rel="noopener" class="method-link naver">네이버 예약하기</a>
+            </div>
+          </div>
+
+          <div class="contact-method-card">
+            <div class="method-icon-wrap walk" style="font-size:1.8rem">🏥</div>
+            <div class="method-info">
+              <h3>방문 접수</h3>
+              <p>사전 예약 없이 방문하셔도 됩니다. 단, 대기 시간이 발생할 수 있습니다.</p>
+              <a href="https://map.naver.com" target="_blank" rel="noopener" class="method-link map">📍 오시는 길 보기</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hours -->
+        <div class="hours-card">
+          <h3>⏰ 진료시간 안내</h3>
+          <table class="hours-table">
+            <tbody>
+              <tr>
+                <td>월요일</td>
+                <td>09:00 – 18:00</td>
+              </tr>
+              <tr>
+                <td>화요일</td>
+                <td>09:00 – 18:00</td>
+              </tr>
+              <tr>
+                <td>수요일</td>
+                <td>09:00 – 18:00</td>
+              </tr>
+              <tr>
+                <td>목요일</td>
+                <td>09:00 – 20:00 <span style="color:#2ec4b6;font-size:0.78rem;font-weight:700;margin-left:6px">야간 진료</span></td>
+              </tr>
+              <tr>
+                <td>금요일</td>
+                <td>09:00 – 18:00</td>
+              </tr>
+              <tr>
+                <td>토요일</td>
+                <td>09:00 – 13:00</td>
+              </tr>
+              <tr>
+                <td>일 · 공휴일</td>
+                <td style="color:#ef4444">휴진</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="lunch-note">
+            🍽 점심시간 13:00 – 14:00 (접수 불가)<br />
+            목요일 야간 진료는 사전 예약 권장합니다.
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Inquiry Form -->
+      <div class="inquiry-form-wrap">
+        <div class="form-head">
+          <h2>온라인 예약 문의</h2>
+          <p>작성해 주시면 최대한 빠르게 연락드리겠습니다.</p>
+        </div>
+
+        <form id="inquiry-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">이름 <span class="required">*</span></label>
+              <input type="text" id="name" class="form-control" placeholder="성함을 입력해 주세요" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">연락처 <span class="required">*</span></label>
+              <input type="tel" id="phone" class="form-control" placeholder="010-0000-0000" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>통증 부위 (복수 선택 가능)</label>
+            <div class="pain-checkboxes">
+              <label class="pain-check"><input type="checkbox" name="pain" value="back" /> 허리 · 골반</label>
+              <label class="pain-check"><input type="checkbox" name="pain" value="neck" /> 목 · 어깨</label>
+              <label class="pain-check"><input type="checkbox" name="pain" value="knee" /> 무릎</label>
+              <label class="pain-check"><input type="checkbox" name="pain" value="hip" /> 고관절</label>
+              <label class="pain-check"><input type="checkbox" name="pain" value="foot" /> 발목 · 발</label>
+              <label class="pain-check"><input type="checkbox" name="pain" value="sports" /> 스포츠 손상</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="duration">통증 기간</label>
+            <select id="duration" class="form-control">
+              <option value="">선택해 주세요</option>
+              <option value="1week">1주일 이내</option>
+              <option value="1month">1개월 이내</option>
+              <option value="3months">3개월 이내</option>
+              <option value="6months">6개월 이내</option>
+              <option value="1year">1년 이상</option>
+              <option value="chronic">수년간 만성</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="prefer-time">희망 예약 시간대</label>
+            <select id="prefer-time" class="form-control">
+              <option value="">선택해 주세요</option>
+              <option value="morning">오전 9시 – 12시</option>
+              <option value="lunch">점심 이후 14시 – 15시</option>
+              <option value="afternoon">오후 15시 – 18시</option>
+              <option value="evening">목요일 야간 18시 – 20시</option>
+              <option value="saturday">토요일 오전</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">증상 및 문의 내용</label>
+            <textarea id="message" class="form-control" placeholder="현재 통증 상황, 이전 치료 이력, 궁금한 점 등을 자유롭게 적어주세요."></textarea>
+          </div>
+
+          <div class="privacy-notice">
+            <strong>개인정보 수집 및 이용 안내</strong><br />
+            수집 항목: 이름, 연락처, 증상 정보 / 수집 목적: 예약 및 상담 연락 /
+            보유 기간: 상담 완료 후 3개월. 본 정보는 제3자에게 제공되지 않습니다.
+          </div>
+          <label class="privacy-agree">
+            <input type="checkbox" required />
+            개인정보 수집 및 이용에 동의합니다. <span class="required" style="color:#2ec4b6">*</span>
+          </label>
+
+          <button type="submit" class="submit-btn">예약 문의 신청하기</button>
+          <p class="submit-note">평일 기준 24시간 이내 연락드립니다.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="map-section">
+  <div class="container">
+    <div class="section-label center">오시는 길</div>
+    <h2 class="section-title center">바른몸 정형외과 위치</h2>
+    <div style="height:32px"></div>
+    <div class="map-inner">
+      <div class="map-wrap">
+        <div class="map-placeholder">
+          <span>🗺️</span>
+          <p>바른몸 정형외과</p>
+          <small>경기도 ○○시 ○○구 ○○로 000<br />○○빌딩 ○층</small>
+          <br />
+          <a href="https://map.naver.com" target="_blank" rel="noopener" class="naver-map-btn" style="margin-top:12px">
+            네이버 지도로 보기 →
+          </a>
+        </div>
+      </div>
+      <div class="location-info">
+        <h3>찾아오시는 방법</h3>
+        <div class="location-detail">
+          <div class="location-item">
+            <div class="location-item-icon">📍</div>
+            <div>
+              <strong>주소</strong>
+              <p>경기도 ○○시 ○○구 ○○로 000<br />○○빌딩 ○층</p>
+            </div>
+          </div>
+          <div class="location-item">
+            <div class="location-item-icon">🚇</div>
+            <div>
+              <strong>지하철</strong>
+              <p>○○역 ○번 출구에서 도보 5분<br />○○선 · ○○선 환승</p>
+            </div>
+          </div>
+          <div class="location-item">
+            <div class="location-item-icon">🚌</div>
+            <div>
+              <strong>버스</strong>
+              <div class="transit-tags">
+                <span class="transit-tag">○○번</span>
+                <span class="transit-tag">○○번</span>
+                <span class="transit-tag">○○번</span>
+                <span class="transit-tag">마을버스 ○번</span>
+              </div>
+              <p style="margin-top:6px">○○정류장 하차 후 도보 2분</p>
+            </div>
+          </div>
+          <div class="location-item">
+            <div class="location-item-icon">🚗</div>
+            <div>
+              <strong>자가용 · 주차</strong>
+              <p>건물 지하 주차장 이용 가능<br />1시간 무료 주차 지원</p>
+            </div>
+          </div>
+        </div>
+        <a href="https://map.naver.com" target="_blank" rel="noopener" class="naver-map-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M16.273 12.845L7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z"/></svg>
+          네이버 지도로 길찾기
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK CTA -->
+<section class="quick-cta">
+  <div class="container">
+    <div class="section-label center">지금 바로</div>
+    <h2 class="section-title center" style="margin-bottom:40px">빠른 상담 방법</h2>
+    <div class="quick-cta-grid">
+      <a href="tel:031-000-0000" class="quick-cta-card phone-card">
+        <span class="quick-cta-icon">📞</span>
+        <h3>031-000-0000</h3>
+        <p>전화하시면 바로 연결됩니다<br />평일 9:00 – 18:00</p>
+      </a>
+      <a href="https://pf.kakao.com" target="_blank" rel="noopener" class="quick-cta-card kakao-card">
+        <span class="quick-cta-icon">💬</span>
+        <h3>카카오톡 상담</h3>
+        <p>'바른몸 정형외과' 채널 검색<br />24시간 메시지 접수</p>
+      </a>
+      <a href="https://map.naver.com" target="_blank" rel="noopener" class="quick-cta-card naver-card">
+        <span class="quick-cta-icon">📍</span>
+        <h3>네이버 지도</h3>
+        <p>길찾기 및 예약<br />리뷰 · 평점 확인</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo logo-white">
+          <span class="logo-icon">✚</span>
+          <span class="logo-text">바른몸 <strong>정형외과</strong></span>
+        </a>
+        <p class="footer-tagline">통증을 바로잡고, 몸을 바로 세우는 병원</p>
+      </div>
+      <div class="footer-info">
+        <div class="footer-hours">
+          <h4>진료시간</h4>
+          <ul>
+            <li><span>평일</span> 09:00 – 18:00</li>
+            <li><span>목요일</span> 09:00 – 20:00</li>
+            <li><span>토요일</span> 09:00 – 13:00</li>
+            <li><span>일/공휴일</span> 휴진</li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>연락처</h4>
+          <p><a href="tel:031-000-0000">📞 031-000-0000</a></p>
+          <p>📍 경기도 ○○시 ○○구 ○○로 000</p>
+        </div>
+      </div>
+      <div class="footer-nav">
+        <h4>바로가기</h4>
+        <ul>
+          <li><a href="about.html">병원소개</a></li>
+          <li><a href="programs.html">진료 프로그램</a></li>
+          <li><a href="cases.html">치료 사례</a></li>
+          <li><a href="contact.html">상담 · 예약</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 바른몸 정형외과. All rights reserved.</p>
+      <p class="footer-legal">사업자등록번호: 000-00-00000 | 대표: ○○○</p>
+    </div>
+  </div>
+</footer>
+
+<div class="floating-cta">
+  <a href="tel:031-000-0000" class="float-btn float-phone" title="전화 예약">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+  </a>
+  <a href="https://pf.kakao.com" target="_blank" rel="noopener" class="float-btn float-kakao" title="카카오 상담">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.71 2 11.28c0 2.88 1.68 5.42 4.23 6.97l-1.08 4.02 4.67-2.31c.71.1 1.44.15 2.18.15 5.52 0 10-3.71 10-8.28S17.52 3 12 3z"/></svg>
+  </a>
+</div>
+<div class="mobile-fixed-cta">
+  <a href="tel:031-000-0000" class="mobile-cta-btn phone">전화 예약</a>
+  <a href="https://pf.kakao.com" target="_blank" rel="noopener" class="mobile-cta-btn kakao">카카오 상담</a>
+  <a href="https://booking.naver.com" target="_blank" rel="noopener" class="mobile-cta-btn reserve">네이버 예약</a>
+</div>
+
+<script src="main.js"></script>
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = document.querySelector('.submit-btn');
+  btn.textContent = '✓ 문의가 접수되었습니다. 빠르게 연락드리겠습니다.';
+  btn.style.background = 'linear-gradient(135deg, #2ec4b6, #25a89b)';
+  btn.disabled = true;
+}
+</script>
+</body>
+</html>
